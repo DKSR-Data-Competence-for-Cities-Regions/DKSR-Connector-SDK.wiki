@@ -1,0 +1,3 @@
+The data processing chain of UrbanPulse consists of different entities which must be configured to provide data to applications and services. The SDK supports developers in creating connectors which can create the configurations of sensors, connectors, event types and statements automatically. 
+
+![OUP Core Architectural Components](https://github.com/DKSR-Data-Competence-for-Cities-Regions/Pictures-Repo/blob/c899b88a9bd5613e243641c0592c20361c9267b3/DKSR%20OUP%20Arch%20Basic.png)
