@@ -21,7 +21,7 @@ A typical connector may consist of the following:
 
 * Create and manage SensorEvents, Sensors and Categories. 
 
-** It can also be used to register the EventType, described by a Json Schema definition, if the appropriate sensorEventFactory **_SensorEventFactoryExtendedJsonSchemaImpl_** is used. 
+* *  It can also be used to register the EventType, described by a Json Schema definition, if the appropriate sensorEventFactory **_SensorEventFactoryExtendedJsonSchemaImpl_** is used. 
 
 * Forward SensorEvents to an _EventSender_ and an **_EventSenderLogger_**. 
 
