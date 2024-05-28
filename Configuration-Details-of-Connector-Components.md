@@ -1,0 +1,1 @@
+The verticles mentioned in (https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/wiki/Components-of-the-Connector) need to be deployed in a certain order for the Connector SDk to understand and create the correct workflows for the data to pass between the Vert.X verticles.
