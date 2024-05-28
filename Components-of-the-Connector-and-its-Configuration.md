@@ -1,4 +1,4 @@
-The Connector SDK provides the configuration file as Config.json which is a part of the Connector code. This config file contains the JSON objects as configurations. These JSON objects further, contain attributes which are placeholders for providing configurations or parameters for the functions executing certain functionalities in the SDK code.
+The Connector SDK provides the configuration file as **Config.json** which is a part of the Connector code. This config file contains the JSON objects as configurations. These JSON objects further, contain attributes which are placeholders for providing configurations or parameters for the functions executing certain functionalities in the SDK code.
 
 This configuration file is the central instance of each connector. It defines the workflow by defining which verticles are used in which order. It needs to be created in the root directory of the Connector project. 
 
@@ -11,9 +11,24 @@ One verticle will usually create some output which is then put on the event bus 
 
 A typical connector may consist of the following:
 
-1. An inbound trigger verticle: This is relevant for connectors that poll a data source at regular intervals. Connectors that are called from the outside don’t need this. Use the [InboundTriggerVerticle]. This verticle as well as a few other possible examples can be found in the SDK. 
-2. An [inbound verticle]: This is the actual start of the processing chain. For verticles that poll a data source this will be triggered by an event from the InboundTriggerVerticle. Another possibility is for the connector to offer an endpoint which may be called by a web request from the outside (HttpServerVerticle). The result will then be put on the vert.x-EventBus for processing. 
+1. An _InboundTriggerVerticle_: This is relevant for connectors that poll a data source at regular intervals. Connectors that are called from the outside don’t need this. This verticle as well as a few other possible examples can be found in the SDK. 
+2. An _InboundVerticle_: This is the actual start of the processing chain. For verticles that poll a data source this will be triggered by an event from the _InboundTriggerVerticle_. Another possibility is for the connector to offer an endpoint which may be called by a web request from the outside (_HttpServerVerticle_). The result will then be put on the vert.x-EventBus for processing. A few inbound verticles can be found in the SDK. 
+3. The _PreProcessorVerticle_ which will transform the incoming data into a format more appropriate for use by the verticles down the pipeline. This is usually done by a chain of commands that you must specify (the reasons for using a chain of commands instead of simply another verticle is that currently only one instance of the same type can be used for verticles, which is not true for commands). The _PreProcessor _verticles exist in the SDK, but the Commands used by them can be also found in the SDK. 
+4. The _ProcessingVerticle _which does processing required for all the events. Consumes the message from the PreProcessor, performs custom processing on the message and forwards the result to the following verticle making sure that all events contain a timestamp. Note that at this point at the latest the data must be in JSON format. Use either the _DefaultProcessingVerticle_ (which only ensures that the message has a timestamp) or extend the _AbstractProcessingVerticle _for a custom solution. These verticles can also be found in the SDK. 
+5. The _SDKConnectorVerticle _which will: 
 
-A few inbound verticles can be found int the SDK. 
+* Configure the Outbound module, specifying which events are to be forwarded to which addresses. 
+
+* Create and manage SensorEvents, Sensors and Categories. 
+
+** It can also be used to register the EventType, described by a Json Schema definition, if the appropriate sensorEventFactory (_SensorEventFactoryExtendedJsonSchemaImpl_) is used. 
+
+* Forward SensorEvents to an _EventSender _ and an _EventSenderLogger_. 
+
+6. An _EventSenderVerticle _ which will forward the sensor events to the Inbound module 
+
+7. An _EventSenderVerticleLogger _which will log said events 
+
+The verticles described in points 5 – 7 are all part of the _connector-sdk-core_ package.
 
 
