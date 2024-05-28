@@ -10,6 +10,7 @@ The **_deploymentOrder_** defines the order in which the verticles are deployed.
 
 An example defining a couple of verticles for a connector:
 
-![image](https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/e181a048-3399-4e6c-b265-aa16027f40e5)
+![image](https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/2e9cfac3-216d-4f85-82a0-fc603554b915)
+
 
 In the current version of the SDK if you keep the values of the _instances_ to 1, _isWorker_ and _isMultiThreaded_ both to false you could skip setting them completely and just leave the _verticle_ property. The SDK will then use the default values of 1 instance and both Boolean to false.
