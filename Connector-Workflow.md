@@ -1,6 +1,6 @@
 The data processing chain of UrbanPulse consists of different entities which must be configured to provide data to applications and services. The SDK supports developers in creating connectors which can create the configurations of sensors, connectors, event types and statements automatically. 
 
-![connector sdk workflow](https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/36be5e7c-e2ef-49d4-9630-9d28ff73a74a)
+![image](https://user-images.githubusercontent.com/102658834/171012556-c7b96a38-7277-496f-99f4-4dbaf7b5802e.png)
 
 ### Sensor
 An device or entity that has data to send is considered as a Sensor in the OUP context. It can be a single source of data like a single physical sensor sending temperature data, or just web API sending data from multiple data sources that it binds to. Each Sensor is assigned an unique ID which is automatically generated and registered on the platform.
