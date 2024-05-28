@@ -18,3 +18,15 @@ An example defining a couple of verticles for a connector:
 ***
 
 In the current version of the SDK if you keep the values of the _instances_ to 1, _isWorker_ and _isMultiThreaded_ both to false you could skip setting them completely and just leave the _verticle_ property. The SDK will then use the default values of 1 instance and both Boolean to false.
+
+## InboundTriggerVerticle
+
+Inbound triggers are used for connectors that poll a data source at regular intervals. This is done by simply triggering an event in a certain interval which is sent to the actual _InboundVerticle_ via the Vert.x event bus.
+
+
+***
+![image](https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/3285b0f9-7af4-42d0-934d-ef1ed5540b03)
+
+***
+* _outputAddress_ defines the EventBus-Address target that the _InboundTriggerVerticle_ will send a message to.
+* _period_ defines the time in milliseconds the verticle will wait until it sends a trigger.
