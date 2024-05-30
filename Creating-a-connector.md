@@ -1,4 +1,7 @@
-## Install required Connector SDK dependecies Details from installing the bat file 
+## Install required Connector SDK dependecies  
+
+Details from installing the bat file
+
 
 The provided dependencies are installed in the local MAVEN repository. For this, users need to correctly set the MAVEN repository with the necessary Environment variables.  
 
