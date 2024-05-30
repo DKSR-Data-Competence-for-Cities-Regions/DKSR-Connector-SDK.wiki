@@ -94,7 +94,30 @@ The sensor event factory transforms the raw data into a _SensorEvent_ object and
 
 The _SensorEvent_ itself holds the information of the event type which describes the parameters of an event. The event type also requires the definition of one or more primary keys which can be used to identify a physical sensor (see example below).
 
+<img width="824" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/c09ee458-ae90-440f-8b21-1ddb3a51e348">
 
+Here it is advised to mostly use _SensorEventFactoryExtendedJsonSchemaImpl_ which will allow to define the _EventType_ by using JSON Schema in the _config.json_ file.
 
+A simple example to define an EventType using JsonSchema:
+
+<img width="835" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/d2718f94-5b69-4c63-b5b9-ecd87303be63">
+
+* “$id” is and identifier for the JSON Schema. Just change the name of the EventType at the end.
+* “$schema” defines the version of the JsconSchema that is used. Depending on the version there might be some differences.
+* “title” is again the names of the EventType.
+* “properties” defines the list of properties, their types and (optional) a description of the property.
+* “required” is a list of properties that a required as part of the event.
+* “primaryKey” is a list of properties that will be used for the creation of the ID of each Sensor.
+
+## The event sender
+The SDK provides multiple default implementations for sending events to an OUP deployment (or more precisely to the OUP Inbound module).
+
+<img width="832" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/60d5b83a-9301-44a4-adbe-faaa4b54c759">
+
+It can be configured to
+* _trustAll_ if the verticle trusts all the SSL certificates it receives from the _url_ specified in the _senderConfig_ . This is a Vert.x property and the default is false.
+* _maxWaitQueueSize_ which will define the maximum number of requests that can be saved in the wait queue. Anything beyond that will result in _ConnectionPoolTooBusyException_ . This is a Vert.x property and the default is -1 (infinity).
+* _requestTimeout_ is the maximum amount of time in milliseconds that the request must return something. If after this time request has not finished/returned anything then a _TimeoutException_ will be thrown. This is a Vert.x property and the default is 0 (disabled).
+* _queueConfig_ will configure the internal queue of the sender verticle. The difference here is that this not a Vert.x property. It will describe for example the number of events that can be kept in queue ( _queueCapacity_ ).
 
 
