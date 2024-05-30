@@ -1,8 +1,10 @@
 ## Install required Connector SDK dependecies  
 
-Command for installing the _install_dependencies.bat_ file (https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/blob/main/install_dependencies.bat)  is provided in the main repository. Open command console and run the _.bat_ file
+Download the files provided into a folder locally from https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/wiki/Software-Components-Required
 
-The provided dependencies would be installed in the local MAVEN repository. For this, users need to correctly set the MAVEN repository with the necessary Environment variables.  
+Command for installing the _install_dependencies.bat_ file (https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/blob/main/install_dependencies.bat) is provided in the main repository. Open command console and run the _.bat_ file
+
+The provided dependencies would be installed in the local MAVEN repository. For this, users need to correctly set the MAVEN repository with the necessary Environment variables. Once the repository is available, create a new JAVA project in Intellij and include the jar file and POM files as provided.
 
 ## Add an inbound consumer
 
