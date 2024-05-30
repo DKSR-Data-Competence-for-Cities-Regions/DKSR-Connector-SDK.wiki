@@ -102,5 +102,22 @@ With the statement config one can configure Statements (Esper Statements) and th
 
 An example configuration for out testing _EventType_ :
 
+<img width="576" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/3455787a-d78b-4ba0-9535-3c1a1ea29ffe">
+<img width="715" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/8f57314b-dc45-4b59-a2eb-f63c22bbecab">
 
+- _MyTestsEventTypeTypeStatement_ is the name of the _Statement_, later it can be found when OUP is queried for all the statements.
+- query defines the Esper query, in this example we will just select everything (every property) of the _MyTestsEventType_
 
+_targets_ provide an array of recipients for the _query’s_ result. In this example two targets are used, there should be “no limit” to the number of targets, but there is a limit of the types. Allowed are only http recipients and the WS provider of the Outbound Module.
+
+## The EventSender and the EventLogger
+
+At the end of the config, you will see configuration of the _EventSender_ and the _EventLogger_ :
+
+<img width="520" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/12000392-b224-4dc3-bc27-4e6d22a53142">
+
+As previously explained the _EventSender_ will send the data to the Inbound and the _EventLogger_ can be used to log events that were sent.
+
+Configure them accordingly. The addresses are configured through _eventSenderAddresses_ object which is part of the _SDKConnectorVerticle_.
+
+At the end the simple Connector as described here sends data to OUP and provides an overview of how to use the SDK.
