@@ -1,9 +1,8 @@
 ## Install required Connector SDK dependecies  
 
-Details from installing the bat file
+Command for installing the _install_dependencies.bat_ file (https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/blob/main/install_dependencies.bat)  is provided in the main repository. Open command console and run the _.bat_ file
 
-
-The provided dependencies are installed in the local MAVEN repository. For this, users need to correctly set the MAVEN repository with the necessary Environment variables.  
+The provided dependencies would be installed in the local MAVEN repository. For this, users need to correctly set the MAVEN repository with the necessary Environment variables.  
 
 ## Add an inbound consumer
 
