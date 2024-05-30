@@ -116,8 +116,8 @@ At the end of the config, you will see configuration of the _EventSender_ and th
 
 <img width="520" alt="image" src="https://github.com/DKSR-Data-Competence-for-Cities-Regions/DKSR-Connector-SDK/assets/102658834/12000392-b224-4dc3-bc27-4e6d22a53142">
 
-As previously explained the _EventSender_ will send the data to the Inbound and the _EventLogger_ can be used to log events that were sent.
-
-Configure them accordingly. The addresses are configured through _eventSenderAddresses_ object which is part of the _SDKConnectorVerticle_.
+As previously explained the _EventSender_ will send the data to the Inbound and the _EventLogger_ can be used to log events that were sent. Configure them accordingly. The addresses are configured through _eventSenderAddresses_ object which is part of the _SDKConnectorVerticle_.
 
 At the end the simple Connector as described here sends data to OUP and provides an overview of how to use the SDK.
+
+For further help, please refer to the open published connectors provided in https://github.com/DKSR-Data-Competence-for-Cities-Regions/Connector_Library
