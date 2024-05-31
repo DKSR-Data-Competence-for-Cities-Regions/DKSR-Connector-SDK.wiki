@@ -141,3 +141,13 @@ As previously explained the _EventSender_ will send the data to the Inbound and 
 At the end the simple Connector as described here sends data to OUP and provides an overview of how to use the SDK.
 
 For further help, please refer to the open published connectors provided in https://github.com/DKSR-Data-Competence-for-Cities-Regions/Connector_Library
+
+## Building and Executing the connector
+
+After adding the required code and configuration, run below command to build the connector.
+
+`mvn clean install`
+
+For running the connector run the below command by passing the config file as parameter
+
+`java -jar .\target\<connector_project>-fat.jar -conf config.json`
