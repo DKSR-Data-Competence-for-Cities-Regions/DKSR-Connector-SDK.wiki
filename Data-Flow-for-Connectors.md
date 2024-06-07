@@ -9,7 +9,7 @@ An device or entity that has data to send is considered as a Sensor in the OUP c
 A connector represents a software component that converts the message of a sensor system into a homogeneous message format and identifies the data source [sensor]. A connector forwards the measured values individually or in bulk in JS0N format to the OUP event interface. Each Connector is assigned an unique ID which is automatically generated and registered on the platform.
 
 ### Event Type
-Whenever a sensor creates and sends the data to the OUP through the Connector Component, it is called an event. Based on the type of data that each sensor creates like temperature, pressure -> the related tempeartre and pressure event types are created and registered on the OUP with their unique IDs.
+Whenever a sensor creates and sends the data to the OUP through the Connector Component, it is called an event. Based on the type of data that each sensor creates like temperature, pressure -> the related temperature and pressure event types are created and registered on the OUP with their unique IDs.
 
 ### Statement
 Based on the data sets created and stored from the events, a Statement can select, aggregate, register and trigger events. For example, from all the temperature events recorded, a statement can select, filter, aggregate and expose the events where temperature was found to be more than 40 °C. 
